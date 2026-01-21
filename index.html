@@ -1,32 +1,97 @@
 <!DOCTYPE html>
-<html>
+<html lang="az">
 <head>
 <meta charset="UTF-8">
-<title>Dondu</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kamera</title>
+
 <style>
-  body {
-    margin: 0;
-    background: black;
-    color: white;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 100vh;
-    font-size: 30px;
-    text-align: center;
-    font-family: Arial, sans-serif;
-  }
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(270deg, #000000, #1c1c1c, #00f2ea, #ff0050);
+        background-size: 600% 600%;
+        animation: tiktokBG 10s ease infinite;
+        color: white;
+    }
+
+    @keyframes tiktokBG {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    .container {
+        background: rgba(0,0,0,0.6);
+        padding: 15px;
+        border-radius: 15px;
+        text-align: center;
+    }
+
+    video, canvas {
+        width: 100%;
+        max-width: 350px;
+        border-radius: 12px;
+        margin-top: 10px;
+    }
+
+    button {
+        background: linear-gradient(45deg, #ff0050, #00f2ea);
+        border: none;
+        color: white;
+        padding: 12px 20px;
+        margin-top: 10px;
+        font-size: 16px;
+        border-radius: 25px;
+        cursor: pointer;
+    }
+
+    button:hover {
+        opacity: 0.9;
+    }
 </style>
 </head>
+
 <body>
-❄️ Telefon dondu ❄️<br><br>
-seni sevrem ❤️
+
+<div class="container">
+    <h3>Kamera Aktivdir</h3>
+
+    <video id="video" autoplay playsinline></video>
+    <br>
+    <button onclick="takePhoto()">Şəkil çək</button>
+    <br>
+    <canvas id="canvas"></canvas>
+    <br>
+    <a id="download" download="sekil.png">
+        <button>Yaddaşa endir</button>
+    </a>
+</div>
+
 <script>
-document.body.onclick = () => {
-  if(document.documentElement.requestFullscreen){
-    document.documentElement.requestFullscreen();
-  }
-};
+    const video = document.getElementById("video");
+    const canvas = document.getElementById("canvas");
+    const ctx = canvas.getContext("2d");
+    const downloadLink = document.getElementById("download");
+
+    navigator.mediaDevices.getUserMedia({
+        video: { facingMode: "environment" },
+        audio: false
+    })
+    .then(stream => video.srcObject = stream)
+    .catch(err => alert("Kamera açılmadı"));
+
+    function takePhoto() {
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+        ctx.drawImage(video, 0, 0);
+        downloadLink.href = canvas.toDataURL("image/png");
+    }
 </script>
+
 </body>
 </html>
